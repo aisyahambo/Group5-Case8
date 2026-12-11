@@ -150,7 +150,7 @@
         <h3>AISYAH BINTI AMBO</h3>
         <p class="matric">A211588</p>
         <dl>
-          <dt>Role</dt><dd class="placeholder">[Your Role]</dd>
+          <dt>Role</dt><dd class="placeholder">API & Crypto Specialist</dd>
           <dt>Contribution</dt><dd class="placeholder">25%</dd>
         </dl>
       </article>
@@ -159,7 +159,7 @@
         <h3>NURUL ADRIANA BINTI MUZAFAR</h3>
         <p class="matric">A211023</p>
         <dl>
-          <dt>Role</dt><dd class="placeholder">[Your Role]</dd>
+          <dt>Role</dt><dd class="placeholder">Web & DB Auditor</dd>
           <dt>Contribution</dt><dd class="placeholder">25%</dd>
         </dl>
       </article>
@@ -168,7 +168,7 @@
         <h3>SOXSAI A/L SANG</h3>
         <p class="matric">A211067</p>
         <dl>
-          <dt>Role</dt><dd class="placeholder">[Your Role]</dd>
+          <dt>Role</dt><dd class="placeholder">Systems & Ops Engineer</dd>
           <dt>Contribution</dt><dd class="placeholder">25%</dd>
         </dl>
       </article>
@@ -177,7 +177,7 @@
         <h3>ENGKU ADLYN SARAH BINTI WAN AHMAD SHUKRI</h3>
         <p class="matric">A211766</p>
         <dl>
-          <dt>Role</dt><dd class="placeholder">[Your Role]</dd>
+          <dt>Role</dt><dd class="placeholder">Security Architect</dd>
           <dt>Contribution</dt><dd class="placeholder">25%</dd>
         </dl>
       </article>
@@ -203,9 +203,9 @@
       <article class="card">
         <span class="tag">Flaw 1</span>
         <h3>Unsafe Upload & Pickle Deserialization (RCE)</h3>
-        <p>The model-upload endpoint accepted any file and deserialised it with Python pickle, so a crafted .pkl file executed attacker code on the server (remote code execution). Fixed by removing pickle, enforcing a JSON-only allow-list with a magic-number check, and storing files under server-granted names.</p>
+        <p>The model-upload endpoint accepted any file and deserialised it with Python pickle, so a crafted .pkl file executed attacker code on the server (remote code execution). Fixed by removing pickle and loading models with the safe safetensors format, enforcing a .safetensors allow-list with an extension and magic-number/header check, and storing files under server-granted (UUID) names.</p>
         <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 1 – Login Test video demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <p class="reflect"><b>Reflection:</b> <span>We learned that deserialising untrusted data is as dangerous as running it, because pickle executes code while loading. Building the exploit with __reduce__ showed how a single upload becomes full server compromise, and switching to a safe JSON loader made the fix concrete.</span></p>
+        <p class="reflect"><b>Reflection:</b> <span>We learned that deserialising untrusted data is as dangerous as running it, because pickle executes code while loading. Building the exploit with __reduce__ showed how a single upload becomes full server compromise, and switching to a safe safetensors loader made the fix concrete.</span></p>
         <div class="btns">
           <a class="btn btn-primary" href="https://github.com/soxsai/DeepDetect-AI-Flaw1" target="_blank" rel="noopener">Source Code (GitHub)</a>
         </div>
@@ -216,7 +216,7 @@
         <h3>Broken Object Level Authorization (IDOR)</h3>
         <p>The forensics-report endpoint checked that a user was logged in but never that the report belonged to them, so changing the ID in the URL exposed another tenant's confidential data. Fixed by enforcing an ownership and role check on every object access.</p>
         <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 2 – Data 1 video demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <p class="reflect"><b>Reflection:</b> <span>This taught us that authentication and authorisation are different problems - being logged in is not permission to see everything. Requesting another user's report ID ourselves made the principle of complete mediaton stick.</span></p>
+        <p class="reflect"><b>Reflection:</b> <span>This taught us that authentication and authorisation are different problems - being logged in is not permission to see everything. Requesting another user's report ID ourselves made the principle of complete mediation stick.</span></p>
         <div class="btns">
           <a class="btn btn-primary" href="https://github.com/engkuadlynsarah/DeepDetect-AI-Flaw-2" target="_blank" rel="noopener">Source Code (GitHub)</a>
         </div>
@@ -227,7 +227,7 @@
         <h3>SQL Injection</h3>
         <p>The media-search query was built by concatenating user input straight into the SQL string, so a payload like ' OR '1'='1 bypassed the filter and could dump other tables. Fixed with parameterised (prepared) statements that separate code from data.</p>
         <div class="video"><iframe src="https://www.youtube.com/embed/T1tpHbP1aEc" title="Flaw 3 – SQL Injection video demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <p class="reflect"><b>Reflection:</b> <span>Seeing the tautologyreturn every row made injection feel real rather than theoretical. We learned the fix is not input filtering but binding parameters so user input can never be read as SQL.</span></p>
+        <p class="reflect"><b>Reflection:</b> <span>Seeing the tautology return every row made injection feel real rather than theoretical. We learned the fix is not input filtering but binding parameters so user input can never be read as SQL.</span></p>
         <div class="btns">
           <a class="btn btn-primary" href="https://github.com/adrianamuzafar/CaseStudy8-Flaw3-Flaw6" target="_blank" rel="noopener">Source Code (GitHub)</a>
         </div>
@@ -236,7 +236,7 @@
       <article class="card">
         <span class="tag">Flaw 4</span>
         <h3>Command Injection & SSRF</h3>
-        <p>The URL-verification endpoint passed user input into a shell command with shell=True, letting an attacker append OS commands, while the unvalidated URL also allowed SSRF to internal addresses. Fixed by remocing the shell, using an argument list, and validating URLs against a host allow-list that blocks internal and metadata IPs.</p>
+        <p>The URL-verification endpoint passed user input into a shell command with shell=True, letting an attacker append OS commands, while the unvalidated URL also allowed SSRF to internal addresses. Fixed by removing the shell, using an argument list, and validating URLs against a host allow-list that blocks internal and metadata IPs.</p>
         <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 4 – SQL Injection video demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
         <p class="reflect"><b>Reflection:</b> <span>We learned never to build shell strings from user input, and that a "fetch this URL" feature is also an SSRF risk. Blocking loopback and link-local addresses showed that defence must consider the server's own network position.</span></p>
         <div class="btns">
@@ -258,9 +258,9 @@
       <article class="card">
         <span class="tag">Flaw 6</span>
         <h3>Cross-Site Request Forgery (CSRF)</h3>
-        <p>The settings endpoint relied only on the session cookie, with no anti-CSRF token and no SameSite flag, so a malicious page could silently change the watermark policy on an admin's behalf. Fixed with a double-submit CSRF token and SameSite=Strict, HttpOnly cookies.</p>
+        <p>The settings endpoint had no CSRF protection, so a malicious page could silently change the watermark policy on a logged-in admin's behalf. Fixed by enabling Spring Security CSRF protection with a session-based synchronizer token (HttpSessionCsrfTokenRepository) and exposing a /csrf-token endpoint, so every state-changing request must carry a valid CSRF token.</p>
         <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 6 video demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <p class="reflect"><b>Reflection:</b> <span>We learned that the browser attaching cookies automatically is exactly what makes CSRF work, so the server must demand proof a request came from its own page. Implementing the double-submit token clarified how state-changing requests should be protected.</span></p>
+        <p class="reflect"><b>Reflection:</b> <span>We learned that the browser attaching cookies automatically is exactly what makes CSRF work, so the server must demand proof a request came from its own page. Implementing the token-based CSRF protection clarified how state-changing requests should be protected.</span></p>
         <div class="btns">
           <a class="btn btn-primary" href="https://github.com/adrianamuzafar/CaseStudy8-Flaw3-Flaw6" target="_blank" rel="noopener">Source Code (GitHub)</a>
         </div>
@@ -284,7 +284,7 @@
     <p class="eyebrow">Reflection</p>
     <h2>Our Learning Journey</h2>
     <div class="card" style="margin-top:24px">
-      <p>Working through Case 8 took us from spotting a vulnerability on paper to proving it with a working exploit and then closing it with a real fix. Splitting the six flaws accross the team meant each ofus owned a vulnerability end-to-end, while we agreed on shared conventions so the secure build stayed consistent. Our biggest lesson was that secure programming is a mindset applied at every input boundary, not a feature bolted on at the end. Running the before-and-after demos side by side made the impact of each fix tangible and gave us confidence we understood both the attack and the defence.</p>
+      <p>Working through Case 8 took us from spotting a vulnerability on paper to proving it with a working exploit and then closing it with a real fix. Splitting the six flaws across the team meant each of us owned a vulnerability end-to-end, while we agreed on shared conventions so the secure build stayed consistent. Our biggest lesson was that secure programming is a mindset applied at every input boundary, not a feature bolted on at the end. Running the before-and-after demos side by side made the impact of each fix tangible and gave us confidence we understood both the attack and the defence.</p>
     </div>
   </section>
 
