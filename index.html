@@ -248,7 +248,7 @@
         <span class="tag">Flaw 5</span>
         <h3>Broken JWT & Hardcoded Secret</h3>
         <p>The gateway decoded JWTs with signature verification disabled and the 'none' algorithm allowed, and the signing secret was hardcoded in source, so anyone could forge an admin token. Fixed by verifying the signature with a secret loaded from the environment and restricting the algorithm to HS256.</p>
-        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 5 video demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="video"><iframe src="https://www.youtube.com/embed/qcrNd4-3QO0" title="Flaw 5 - Broken JWT Authentication video demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
         <p class="reflect"><b>Reflection:</b> <span>Forging a token by hand with alg=none was eye-opening - a small config mistake defeats the whole auth system. We also learned why secrets must live in the environment or a secret manager, never in the repository.</span></p>
         <div class="btns">
           <a class="btn btn-primary" href="https://github.com/aisyahambo/Flaw-5-jwt-authentication" target="_blank" rel="noopener">Source Code (GitHub)</a>
