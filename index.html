@@ -215,7 +215,7 @@
         <span class="tag">Flaw 2</span>
         <h3>Broken Object Level Authorization (IDOR)</h3>
         <p>The forensics-report endpoint checked that a user was logged in but never that the report belonged to them, so changing the ID in the URL exposed another tenant's confidential data. Fixed by enforcing an ownership and role check on every object access.</p>
-        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 2 – Data 1 video demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="video"><iframe src="https://www.youtube.com/embed/RiIYZ1dHLpg" title="Flaw 2 – Broken Object Level Authorization (IDOR) video demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
         <p class="reflect"><b>Reflection:</b> <span>This taught us that authentication and authorisation are different problems - being logged in is not permission to see everything. Requesting another user's report ID ourselves made the principle of complete mediation stick.</span></p>
         <div class="btns">
           <a class="btn btn-primary" href="https://github.com/engkuadlynsarah/DeepDetect-AI-Flaw-2" target="_blank" rel="noopener">Source Code (GitHub)</a>
