@@ -259,7 +259,7 @@
         <span class="tag">Flaw 6</span>
         <h3>Cross-Site Request Forgery (CSRF)</h3>
         <p>The settings endpoint had no CSRF protection, so a malicious page could silently change the watermark policy on a logged-in admin's behalf. Fixed by enabling Spring Security CSRF protection with a session-based synchronizer token (HttpSessionCsrfTokenRepository) and exposing a /csrf-token endpoint, so every state-changing request must carry a valid CSRF token.</p>
-        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 6 video demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="video"><iframe src="https://www.youtube.com/embed/CrGzOEFo2Vg" title="Flaw 6 - Cross-Site Request Forgery (CSRF) video demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
         <p class="reflect"><b>Reflection:</b> <span>We learned that the browser attaching cookies automatically is exactly what makes CSRF work, so the server must demand proof a request came from its own page. Implementing the token-based CSRF protection clarified how state-changing requests should be protected.</span></p>
         <div class="btns">
           <a class="btn btn-primary" href="https://github.com/adrianamuzafar/CaseStudy8-Flaw3-Flaw6" target="_blank" rel="noopener">Source Code (GitHub)</a>
