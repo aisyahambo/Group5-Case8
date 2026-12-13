@@ -204,7 +204,7 @@
         <span class="tag">Flaw 1</span>
         <h3>Unsafe Upload & Pickle Deserialization (RCE)</h3>
         <p>The model-upload endpoint accepted any file and deserialised it with Python pickle, so a crafted .pkl file executed attacker code on the server (remote code execution). Fixed by removing pickle and loading models with the safe safetensors format, enforcing a .safetensors allow-list with an extension and magic-number/header check, and storing files under server-granted (UUID) names.</p>
-        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 1 – Login Test video demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="video"><iframe src="https://www.youtube.com/embed/dJlfGVL2zLA" title="Flaw 1 – Unsafe Upload & Pickle RCE video demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
         <p class="reflect"><b>Reflection:</b> <span>We learned that deserialising untrusted data is as dangerous as running it, because pickle executes code while loading. Building the exploit with __reduce__ showed how a single upload becomes full server compromise, and switching to a safe safetensors loader made the fix concrete.</span></p>
         <div class="btns">
           <a class="btn btn-primary" href="https://github.com/soxsai/DeepDetect-AI-Flaw1" target="_blank" rel="noopener">Source Code (GitHub)</a>
@@ -237,7 +237,7 @@
         <span class="tag">Flaw 4</span>
         <h3>Command Injection & SSRF</h3>
         <p>The URL-verification endpoint passed user input into a shell command with shell=True, letting an attacker append OS commands, while the unvalidated URL also allowed SSRF to internal addresses. Fixed by removing the shell, using an argument list, and validating URLs against a host allow-list that blocks internal and metadata IPs.</p>
-        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 4 – SQL Injection video demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="video"><iframe src="https://www.youtube.com/embed/kWouHFxhezM" title="Flaw 4 – Command Injection & SSRF video demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
         <p class="reflect"><b>Reflection:</b> <span>We learned never to build shell strings from user input, and that a "fetch this URL" feature is also an SSRF risk. Blocking loopback and link-local addresses showed that defence must consider the server's own network position.</span></p>
         <div class="btns">
           <a class="btn btn-primary" href="https://github.com/soxsai/DeepDetect-AI-Flaw4" target="_blank" rel="noopener">Source Code (GitHub)</a>
